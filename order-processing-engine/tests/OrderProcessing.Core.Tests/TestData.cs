@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Time.Testing;
 using OrderProcessing.Core.Domain;
 using OrderProcessing.Core.Input;
+using OrderProcessing.Core.Pricing;
 
 namespace OrderProcessing.Core.Tests;
 
@@ -29,6 +30,9 @@ internal static class TestData
         string? promo = null,
         params OrderLine[] lines) =>
         new(id, placedAt ?? At(24), customer ?? Customer(), lines.Length == 0 ? [Line()] : lines, promo);
+
+    /// <summary>Prices with the standard rules.</summary>
+    public static PricedOrder Priced(Order order) => PricingEngine.CreateDefault().Price(order);
 
     public static OrderLineDto LineDto(string? sku = "SKU-1", decimal? quantity = 1, decimal? unitPrice = 100m, string? name = "Widget") =>
         new() { Sku = sku, Name = name, Quantity = quantity, UnitPrice = unitPrice };
