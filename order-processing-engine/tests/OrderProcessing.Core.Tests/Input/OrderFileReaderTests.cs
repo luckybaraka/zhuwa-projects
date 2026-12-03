@@ -55,11 +55,15 @@ public class OrderFileReaderTests
         var batch = OrderFileReader.Parse("""
             [
               // first order
-              { "orderId": "ORD-1" },
+              {
+                "orderId": "ORD-1", /* comment inside the order */
+                "items": [ { "sku": "A", }, ],
+              },
             ]
             """);
 
-        Assert.Single(batch.Records);
+        Assert.Empty(batch.Unreadable);
+        Assert.Equal("ORD-1", Assert.Single(batch.Records).Order.OrderId);
     }
 
     [Fact]

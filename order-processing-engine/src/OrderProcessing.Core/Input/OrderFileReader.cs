@@ -25,10 +25,14 @@ public static class OrderFileReader
         CommentHandling = JsonCommentHandling.Skip,
     };
 
+    // Each order is deserialized from its own raw JSON text, so these must be as lenient as
+    // the document options above, or a comment inside one order would reject that order.
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
         PropertyNameCaseInsensitive = true,
         NumberHandling = JsonNumberHandling.AllowReadingFromString,
+        AllowTrailingCommas = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
     };
 
     /// <summary>Reads and parses the file at <paramref name="path"/>.</summary>
