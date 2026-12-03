@@ -1,0 +1,130 @@
+==============================================================================
+ORDER PROCESSING REPORT
+==============================================================================
+Source file : orders.json
+Generated   : 2026-12-03 07:08 UTC
+Period      : 2026-11-23 to 2026-11-29
+Currency    : KES. Net sales exclude shipping and VAT; totals and revenue include both.
+
+1. SUMMARY
+----------
+  Records read..........             29
+  Orders processed......             18
+  Orders rejected.......             11
+  Customers.............              9
+  Units sold............            114
+  Gross sales........... KES 264,750.00
+  Discounts............. KES -32,535.00
+  Net sales............. KES 232,215.00
+  Shipping..............   KES 3,150.00
+  VAT...................  KES 37,658.40
+  Total revenue......... KES 273,023.40
+  Average order value...  KES 15,167.97
+
+2. TOP 5 CUSTOMERS (by total paid, KES)
+---------------------------------------
+  #  Customer  Name             Tier      Orders  Units  Total paid  Avg order
+  -  --------  ---------------  --------  ------  -----  ----------  ---------
+  1  C-001     Amina Otieno     Gold           3     17  109,498.20  36,499.40
+  2  C-004     David Ochieng    Gold           3      8   54,288.00  18,096.00
+  3  C-005     Fatuma Hassan    Silver         2      5   41,598.76  20,799.38
+  4  C-006     Kevin Mutua      Standard       1     52   18,583.20  18,583.20
+  5  C-003     Wanjiru Njoroge  Standard       3     13   17,632.00   5,877.33
+
+3. SALES PER DAY (KES)
+----------------------
+  Date        Day  Orders  Units  Net sales    Revenue
+  ----------  ---  ------  -----  ---------  ---------
+  2026-11-23  Mon       3      7  58,756.50  68,969.54
+  2026-11-24  Tue       4     58  38,805.00  45,825.80
+  2026-11-25  Wed       3     10  14,520.00  18,061.20
+  2026-11-26  Thu       2      6  32,722.50  38,364.10
+  2026-11-27  Fri       2     16  44,355.00  51,451.80
+  2026-11-28  Sat       2      7  30,576.00  35,874.16
+  2026-11-29  Sun       2     10  12,480.00  14,476.80
+
+4. TOP 5 PRODUCTS (by net sales before order discounts, KES)
+------------------------------------------------------------
+  SKU     Product              Units  Orders   Net sales
+  ------  -------------------  -----  ------  ----------
+  MN-300  27-inch monitor          4       3  112,000.00
+  KB-100  Mechanical keyboard     14       4   58,500.00
+  HD-400  USB-C hub                8       4   25,600.00
+  LP-600  Laptop stand             6       4   17,400.00
+  NB-800  Notebook A5             55       4   12,750.00
+
+5. SALES BY CUSTOMER TIER (KES)
+-------------------------------
+  Tier      Customers  Orders   Net sales  Discounts
+  --------  ---------  ------  ----------  ---------
+  Standard          5       8   48,620.00   1,780.00
+  Silver            2       4   42,750.00   6,000.00
+  Gold              2       6  140,845.00  24,755.00
+
+6. PROMO CODES
+--------------
+  Code         Applied  Ignored  Discount given
+  -----------  -------  -------  --------------
+  SAVE10             3        0        7,207.50
+  FREESHIP           2        0            0.00
+  FLAT500            1        1          500.00
+  BLACKFRIDAY        0        1            0.00
+
+7. ORDER TOTALS (KES)
+---------------------
+  Order     Date        Customer  Units      Gross   Discount  Shipping       VAT      Total
+  --------  ----------  --------  -----  ---------  ---------  --------  --------  ---------
+  ORD-1001  2026-11-23  C-001         4  57,300.00   5,730.00      0.00  8,251.20  59,821.20
+  ORD-1002  2026-11-23  C-003         1   1,800.00       0.00    350.00    344.00   2,494.00
+  ORD-1003  2026-11-23  C-002         2   6,300.00     913.50    350.00    917.84   6,654.34
+  ORD-1004  2026-11-24  C-006        52  17,800.00   1,780.00      0.00  2,563.20  18,583.20
+  ORD-1005  2026-11-24  C-004         1   5,500.00     550.00      0.00    792.00   5,742.00
+  ORD-1006  2026-11-24  C-005         3   9,300.00     465.00    350.00  1,469.60  10,654.60
+  ORD-1007  2026-11-24  C-008         2   9,000.00       0.00    350.00  1,496.00  10,846.00
+  ORD-1009  2026-11-25  C-001         3  11,300.00   1,630.00    350.00  1,603.20  11,623.20
+  ORD-1010  2026-11-25  C-007         2   3,600.00       0.00    350.00    632.00   4,582.00
+  ORD-1012  2026-11-25  C-009         5   1,250.00       0.00    350.00    256.00   1,856.00
+  ORD-1013  2026-11-26  C-004         3  34,300.00   3,430.00      0.00  4,939.20  35,809.20
+  ORD-1015  2026-11-26  C-002         3   1,950.00      97.50    350.00    352.40   2,554.90
+  ORD-1017  2026-11-27  C-003         6  11,550.00       0.00      0.00  1,848.00  13,398.00
+  ORD-1018  2026-11-27  C-001        10  45,000.00  12,195.00      0.00  5,248.80  38,053.80
+  ORD-1020  2026-11-28  C-007         5   3,900.00       0.00    350.00    680.00   4,930.00
+  ORD-1022  2026-11-28  C-005         2  31,200.00   4,524.00      0.00  4,268.16  30,944.16
+  ORD-1025  2026-11-29  C-003         6   1,500.00       0.00      0.00    240.00   1,740.00
+  ORD-1026  2026-11-29  C-004         4  12,200.00   1,220.00      0.00  1,756.80  12,736.80
+
+8. REJECTED RECORDS (11) - left out of every total above
+--------------------------------------------------------
+  record #8 (no order id)
+      - ORDER_ID_MISSING: The order has no orderId.
+  ORD-1008 (record #9)
+      - ORDER_DATE_INVALID: '2026-11-31T10:00:00+03:00' is not a valid date. Use ISO 8601, e.g. 2026-11-24 or 2026-11-24T14:05:00+03:00.
+  ORD-1011 (record #12)
+      - QUANTITY_NOT_POSITIVE: Item 1 (KB-100): quantity must be at least 1 (was 0).
+      - PRICE_NEGATIVE: Item 2 (CB-500): unitPrice must not be negative (was -650.00).
+  ORD-1014 (record #15)
+      - RECORD_MALFORMED: The order could not be read: 'items[0].quantity' has the wrong type or format.
+  ORD-1016 (record #17)
+      - CURRENCY_UNSUPPORTED: Currency 'USD' is not supported; all amounts must be in KES.
+  ORD-1013 (record #20)
+      - ORDER_ID_DUPLICATE: Order id 'ORD-1013' was already used by an earlier order in the file.
+  record #21 (no order id)
+      - RECORD_EMPTY: The record is null.
+  ORD-1019 (record #22)
+      - CUSTOMER_MISSING: The order has no customer.
+  ORD-1021 (record #24)
+      - QUANTITY_NOT_WHOLE: Item 1 (HS-700): quantity must be a whole number (was 2.5).
+  ORD-1023 (record #26)
+      - ORDER_DATE_IN_FUTURE: The order date 2027-01-15T10:00:00+03:00 is in the future.
+  ORD-1024 (record #27)
+      - ITEMS_MISSING: The order has no items.
+
+9. WARNINGS (5) - orders processed with a safe default
+------------------------------------------------------
+  ORD-1007: CUSTOMER_TIER_UNKNOWN: Customer C-008 has unknown tier 'Platinum'; treated as Standard (no tier discount).
+  ORD-1010: PROMO_UNKNOWN: Promo code 'BLACKFRIDAY' is not recognised and was ignored.
+  ORD-1012: CUSTOMER_NAME_MISSING: Customer C-009 has no name; the id is shown instead.
+  ORD-1012: PRODUCT_NAME_MISSING: Item 1 (NB-800) has no name; the sku is shown instead.
+  ORD-1015: PROMO_NOT_ELIGIBLE: Promo code 'FLAT500' needs a subtotal of at least KES 5,000.00 (was KES 1,852.50) and was not applied.
+==============================================================================
+End of report

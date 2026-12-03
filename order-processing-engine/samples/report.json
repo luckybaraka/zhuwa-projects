@@ -1,0 +1,578 @@
+{
+  "source": "orders.json",
+  "generatedAt": "2026-12-03T07:08:05.6255663+00:00",
+  "summary": {
+    "recordsRead": 29,
+    "ordersProcessed": 18,
+    "ordersRejected": 11,
+    "customers": 9,
+    "unitsSold": 114,
+    "grossSales": 264750.00,
+    "discounts": 32535.00,
+    "netSales": 232215.00,
+    "shipping": 3150.00,
+    "tax": 37658.40,
+    "revenue": 273023.40,
+    "averageOrderValue": 15167.97,
+    "firstDay": "2026-11-23",
+    "lastDay": "2026-11-29"
+  },
+  "topCustomers": [
+    {
+      "rank": 1,
+      "customerId": "C-001",
+      "name": "Amina Otieno",
+      "tier": "Gold",
+      "orders": 3,
+      "units": 17,
+      "totalSpent": 109498.20,
+      "averageOrder": 36499.40
+    },
+    {
+      "rank": 2,
+      "customerId": "C-004",
+      "name": "David Ochieng",
+      "tier": "Gold",
+      "orders": 3,
+      "units": 8,
+      "totalSpent": 54288.00,
+      "averageOrder": 18096.00
+    },
+    {
+      "rank": 3,
+      "customerId": "C-005",
+      "name": "Fatuma Hassan",
+      "tier": "Silver",
+      "orders": 2,
+      "units": 5,
+      "totalSpent": 41598.76,
+      "averageOrder": 20799.38
+    },
+    {
+      "rank": 4,
+      "customerId": "C-006",
+      "name": "Kevin Mutua",
+      "tier": "Standard",
+      "orders": 1,
+      "units": 52,
+      "totalSpent": 18583.20,
+      "averageOrder": 18583.20
+    },
+    {
+      "rank": 5,
+      "customerId": "C-003",
+      "name": "Wanjiru Njoroge",
+      "tier": "Standard",
+      "orders": 3,
+      "units": 13,
+      "totalSpent": 17632.00,
+      "averageOrder": 5877.33
+    }
+  ],
+  "salesPerDay": [
+    {
+      "date": "2026-11-23",
+      "orders": 3,
+      "units": 7,
+      "netSales": 58756.50,
+      "revenue": 68969.54
+    },
+    {
+      "date": "2026-11-24",
+      "orders": 4,
+      "units": 58,
+      "netSales": 38805.00,
+      "revenue": 45825.80
+    },
+    {
+      "date": "2026-11-25",
+      "orders": 3,
+      "units": 10,
+      "netSales": 14520.00,
+      "revenue": 18061.20
+    },
+    {
+      "date": "2026-11-26",
+      "orders": 2,
+      "units": 6,
+      "netSales": 32722.50,
+      "revenue": 38364.10
+    },
+    {
+      "date": "2026-11-27",
+      "orders": 2,
+      "units": 16,
+      "netSales": 44355.00,
+      "revenue": 51451.80
+    },
+    {
+      "date": "2026-11-28",
+      "orders": 2,
+      "units": 7,
+      "netSales": 30576.00,
+      "revenue": 35874.16
+    },
+    {
+      "date": "2026-11-29",
+      "orders": 2,
+      "units": 10,
+      "netSales": 12480.00,
+      "revenue": 14476.80
+    }
+  ],
+  "topProducts": [
+    {
+      "sku": "MN-300",
+      "name": "27-inch monitor",
+      "units": 4,
+      "orders": 3,
+      "netSales": 112000.00
+    },
+    {
+      "sku": "KB-100",
+      "name": "Mechanical keyboard",
+      "units": 14,
+      "orders": 4,
+      "netSales": 58500.00
+    },
+    {
+      "sku": "HD-400",
+      "name": "USB-C hub",
+      "units": 8,
+      "orders": 4,
+      "netSales": 25600.00
+    },
+    {
+      "sku": "LP-600",
+      "name": "Laptop stand",
+      "units": 6,
+      "orders": 4,
+      "netSales": 17400.00
+    },
+    {
+      "sku": "NB-800",
+      "name": "Notebook A5",
+      "units": 55,
+      "orders": 4,
+      "netSales": 12750.00
+    }
+  ],
+  "salesByTier": [
+    {
+      "tier": "Standard",
+      "customers": 5,
+      "orders": 8,
+      "netSales": 48620.00,
+      "discounts": 1780.00
+    },
+    {
+      "tier": "Silver",
+      "customers": 2,
+      "orders": 4,
+      "netSales": 42750.00,
+      "discounts": 6000.00
+    },
+    {
+      "tier": "Gold",
+      "customers": 2,
+      "orders": 6,
+      "netSales": 140845.00,
+      "discounts": 24755.00
+    }
+  ],
+  "promoCodes": [
+    {
+      "code": "SAVE10",
+      "applied": 3,
+      "ignored": 0,
+      "discountGiven": 7207.50
+    },
+    {
+      "code": "FREESHIP",
+      "applied": 2,
+      "ignored": 0,
+      "discountGiven": 0
+    },
+    {
+      "code": "FLAT500",
+      "applied": 1,
+      "ignored": 1,
+      "discountGiven": 500
+    },
+    {
+      "code": "BLACKFRIDAY",
+      "applied": 0,
+      "ignored": 1,
+      "discountGiven": 0
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "ORD-1001",
+      "date": "2026-11-23",
+      "customerId": "C-001",
+      "units": 4,
+      "gross": 57300.00,
+      "discount": 5730.00,
+      "shipping": 0,
+      "tax": 8251.20,
+      "total": 59821.20
+    },
+    {
+      "orderId": "ORD-1002",
+      "date": "2026-11-23",
+      "customerId": "C-003",
+      "units": 1,
+      "gross": 1800.00,
+      "discount": 0,
+      "shipping": 350.00,
+      "tax": 344.00,
+      "total": 2494.00
+    },
+    {
+      "orderId": "ORD-1003",
+      "date": "2026-11-23",
+      "customerId": "C-002",
+      "units": 2,
+      "gross": 6300.00,
+      "discount": 913.50,
+      "shipping": 350.00,
+      "tax": 917.84,
+      "total": 6654.34
+    },
+    {
+      "orderId": "ORD-1004",
+      "date": "2026-11-24",
+      "customerId": "C-006",
+      "units": 52,
+      "gross": 17800.00,
+      "discount": 1780.00,
+      "shipping": 0,
+      "tax": 2563.20,
+      "total": 18583.20
+    },
+    {
+      "orderId": "ORD-1005",
+      "date": "2026-11-24",
+      "customerId": "C-004",
+      "units": 1,
+      "gross": 5500.00,
+      "discount": 550.00,
+      "shipping": 0,
+      "tax": 792.00,
+      "total": 5742.00
+    },
+    {
+      "orderId": "ORD-1006",
+      "date": "2026-11-24",
+      "customerId": "C-005",
+      "units": 3,
+      "gross": 9300.00,
+      "discount": 465.00,
+      "shipping": 350.00,
+      "tax": 1469.60,
+      "total": 10654.60
+    },
+    {
+      "orderId": "ORD-1007",
+      "date": "2026-11-24",
+      "customerId": "C-008",
+      "units": 2,
+      "gross": 9000.00,
+      "discount": 0,
+      "shipping": 350.00,
+      "tax": 1496.00,
+      "total": 10846.00
+    },
+    {
+      "orderId": "ORD-1009",
+      "date": "2026-11-25",
+      "customerId": "C-001",
+      "units": 3,
+      "gross": 11300.00,
+      "discount": 1630.00,
+      "shipping": 350.00,
+      "tax": 1603.20,
+      "total": 11623.20
+    },
+    {
+      "orderId": "ORD-1010",
+      "date": "2026-11-25",
+      "customerId": "C-007",
+      "units": 2,
+      "gross": 3600.00,
+      "discount": 0,
+      "shipping": 350.00,
+      "tax": 632.00,
+      "total": 4582.00
+    },
+    {
+      "orderId": "ORD-1012",
+      "date": "2026-11-25",
+      "customerId": "C-009",
+      "units": 5,
+      "gross": 1250.00,
+      "discount": 0,
+      "shipping": 350.00,
+      "tax": 256.00,
+      "total": 1856.00
+    },
+    {
+      "orderId": "ORD-1013",
+      "date": "2026-11-26",
+      "customerId": "C-004",
+      "units": 3,
+      "gross": 34300.00,
+      "discount": 3430.00,
+      "shipping": 0,
+      "tax": 4939.20,
+      "total": 35809.20
+    },
+    {
+      "orderId": "ORD-1015",
+      "date": "2026-11-26",
+      "customerId": "C-002",
+      "units": 3,
+      "gross": 1950.00,
+      "discount": 97.50,
+      "shipping": 350.00,
+      "tax": 352.40,
+      "total": 2554.90
+    },
+    {
+      "orderId": "ORD-1017",
+      "date": "2026-11-27",
+      "customerId": "C-003",
+      "units": 6,
+      "gross": 11550.00,
+      "discount": 0,
+      "shipping": 0,
+      "tax": 1848.00,
+      "total": 13398.00
+    },
+    {
+      "orderId": "ORD-1018",
+      "date": "2026-11-27",
+      "customerId": "C-001",
+      "units": 10,
+      "gross": 45000.00,
+      "discount": 12195.00,
+      "shipping": 0,
+      "tax": 5248.80,
+      "total": 38053.80
+    },
+    {
+      "orderId": "ORD-1020",
+      "date": "2026-11-28",
+      "customerId": "C-007",
+      "units": 5,
+      "gross": 3900.00,
+      "discount": 0,
+      "shipping": 350.00,
+      "tax": 680.00,
+      "total": 4930.00
+    },
+    {
+      "orderId": "ORD-1022",
+      "date": "2026-11-28",
+      "customerId": "C-005",
+      "units": 2,
+      "gross": 31200.00,
+      "discount": 4524.00,
+      "shipping": 0,
+      "tax": 4268.16,
+      "total": 30944.16
+    },
+    {
+      "orderId": "ORD-1025",
+      "date": "2026-11-29",
+      "customerId": "C-003",
+      "units": 6,
+      "gross": 1500.00,
+      "discount": 0,
+      "shipping": 0,
+      "tax": 240.00,
+      "total": 1740.00
+    },
+    {
+      "orderId": "ORD-1026",
+      "date": "2026-11-29",
+      "customerId": "C-004",
+      "units": 4,
+      "gross": 12200.00,
+      "discount": 1220.00,
+      "shipping": 0,
+      "tax": 1756.80,
+      "total": 12736.80
+    }
+  ],
+  "rejected": [
+    {
+      "position": 8,
+      "orderId": null,
+      "issues": [
+        {
+          "code": "ORDER_ID_MISSING",
+          "message": "The order has no orderId."
+        }
+      ],
+      "label": "record #8"
+    },
+    {
+      "position": 9,
+      "orderId": "ORD-1008",
+      "issues": [
+        {
+          "code": "ORDER_DATE_INVALID",
+          "message": "\u00272026-11-31T10:00:00\u002B03:00\u0027 is not a valid date. Use ISO 8601, e.g. 2026-11-24 or 2026-11-24T14:05:00\u002B03:00."
+        }
+      ],
+      "label": "ORD-1008"
+    },
+    {
+      "position": 12,
+      "orderId": "ORD-1011",
+      "issues": [
+        {
+          "code": "QUANTITY_NOT_POSITIVE",
+          "message": "Item 1 (KB-100): quantity must be at least 1 (was 0)."
+        },
+        {
+          "code": "PRICE_NEGATIVE",
+          "message": "Item 2 (CB-500): unitPrice must not be negative (was -650.00)."
+        }
+      ],
+      "label": "ORD-1011"
+    },
+    {
+      "position": 15,
+      "orderId": "ORD-1014",
+      "issues": [
+        {
+          "code": "RECORD_MALFORMED",
+          "message": "The order could not be read: \u0027items[0].quantity\u0027 has the wrong type or format."
+        }
+      ],
+      "label": "ORD-1014"
+    },
+    {
+      "position": 17,
+      "orderId": "ORD-1016",
+      "issues": [
+        {
+          "code": "CURRENCY_UNSUPPORTED",
+          "message": "Currency \u0027USD\u0027 is not supported; all amounts must be in KES."
+        }
+      ],
+      "label": "ORD-1016"
+    },
+    {
+      "position": 20,
+      "orderId": "ORD-1013",
+      "issues": [
+        {
+          "code": "ORDER_ID_DUPLICATE",
+          "message": "Order id \u0027ORD-1013\u0027 was already used by an earlier order in the file."
+        }
+      ],
+      "label": "ORD-1013"
+    },
+    {
+      "position": 21,
+      "orderId": null,
+      "issues": [
+        {
+          "code": "RECORD_EMPTY",
+          "message": "The record is null."
+        }
+      ],
+      "label": "record #21"
+    },
+    {
+      "position": 22,
+      "orderId": "ORD-1019",
+      "issues": [
+        {
+          "code": "CUSTOMER_MISSING",
+          "message": "The order has no customer."
+        }
+      ],
+      "label": "ORD-1019"
+    },
+    {
+      "position": 24,
+      "orderId": "ORD-1021",
+      "issues": [
+        {
+          "code": "QUANTITY_NOT_WHOLE",
+          "message": "Item 1 (HS-700): quantity must be a whole number (was 2.5)."
+        }
+      ],
+      "label": "ORD-1021"
+    },
+    {
+      "position": 26,
+      "orderId": "ORD-1023",
+      "issues": [
+        {
+          "code": "ORDER_DATE_IN_FUTURE",
+          "message": "The order date 2027-01-15T10:00:00\u002B03:00 is in the future."
+        }
+      ],
+      "label": "ORD-1023"
+    },
+    {
+      "position": 27,
+      "orderId": "ORD-1024",
+      "issues": [
+        {
+          "code": "ITEMS_MISSING",
+          "message": "The order has no items."
+        }
+      ],
+      "label": "ORD-1024"
+    }
+  ],
+  "warnings": [
+    {
+      "position": 7,
+      "orderId": "ORD-1007",
+      "issue": {
+        "code": "CUSTOMER_TIER_UNKNOWN",
+        "message": "Customer C-008 has unknown tier \u0027Platinum\u0027; treated as Standard (no tier discount)."
+      }
+    },
+    {
+      "position": 11,
+      "orderId": "ORD-1010",
+      "issue": {
+        "code": "PROMO_UNKNOWN",
+        "message": "Promo code \u0027BLACKFRIDAY\u0027 is not recognised and was ignored."
+      }
+    },
+    {
+      "position": 13,
+      "orderId": "ORD-1012",
+      "issue": {
+        "code": "CUSTOMER_NAME_MISSING",
+        "message": "Customer C-009 has no name; the id is shown instead."
+      }
+    },
+    {
+      "position": 13,
+      "orderId": "ORD-1012",
+      "issue": {
+        "code": "PRODUCT_NAME_MISSING",
+        "message": "Item 1 (NB-800) has no name; the sku is shown instead."
+      }
+    },
+    {
+      "position": 16,
+      "orderId": "ORD-1015",
+      "issue": {
+        "code": "PROMO_NOT_ELIGIBLE",
+        "message": "Promo code \u0027FLAT500\u0027 needs a subtotal of at least KES 5,000.00 (was KES 1,852.50) and was not applied."
+      }
+    }
+  ]
+}

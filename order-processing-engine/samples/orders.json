@@ -1,0 +1,247 @@
+{
+  "orders": [
+    {
+      "orderId": "ORD-1001",
+      "orderDate": "2026-11-23T09:12:00+03:00",
+      "customer": { "id": "C-001", "name": "Amina Otieno", "tier": "Gold" },
+      "items": [
+        { "sku": "MN-300", "name": "27-inch monitor", "quantity": 2, "unitPrice": 28000.00 },
+        { "sku": "CB-500", "name": "HDMI cable", "quantity": 2, "unitPrice": 650.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1002",
+      "orderDate": "2026-11-23T11:40:00+03:00",
+      "customer": { "id": "C-003", "name": "Wanjiru Njoroge", "tier": "Standard" },
+      "items": [
+        { "sku": "MS-200", "name": "Wireless mouse", "quantity": 1, "unitPrice": 1800.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1003",
+      "orderDate": "2026-11-23T15:05:00+03:00",
+      "customer": { "id": "C-002", "name": "Brian Kamau", "tier": "Silver" },
+      "promoCode": "SAVE10",
+      "items": [
+        { "sku": "KB-100", "name": "Mechanical keyboard", "quantity": 1, "unitPrice": 4500.00 },
+        { "sku": "MS-200", "name": "Wireless mouse", "quantity": 1, "unitPrice": 1800.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1004",
+      "orderDate": "2026-11-24T08:30:00+03:00",
+      "customer": { "id": "C-006", "name": "Kevin Mutua" },
+      "items": [
+        { "sku": "NB-800", "name": "Notebook A5", "quantity": 40, "unitPrice": 250.00 },
+        { "sku": "CB-500", "name": "HDMI cable", "quantity": 12, "unitPrice": 650.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1005",
+      "orderDate": "2026-11-24T10:15:00+03:00",
+      "customer": { "id": "C-004", "name": "David Ochieng", "tier": "gold" },
+      "promoCode": "freeship",
+      "items": [
+        { "sku": "HS-700", "name": "Headset", "quantity": 1, "unitPrice": 5500.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1006",
+      "orderDate": "2026-11-24T13:50:00+03:00",
+      "customer": { "id": "C-005", "name": "Fatuma Hassan", "tier": "Silver" },
+      "items": [
+        { "sku": "LP-600", "name": "Laptop stand", "quantity": 1, "unitPrice": "2900.00" },
+        { "sku": "HD-400", "name": "USB-C hub", "quantity": "2", "unitPrice": 3200.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1007",
+      "orderDate": "2026-11-24T17:20:00+03:00",
+      "customer": { "id": "C-008", "name": "Peter Kiprop", "tier": "Platinum" },
+      "items": [
+        { "sku": "KB-100", "name": "Mechanical keyboard", "quantity": 2, "unitPrice": 4500.00 }
+      ]
+    },
+    {
+      "orderId": "",
+      "orderDate": "2026-11-24T18:00:00+03:00",
+      "customer": { "id": "C-003", "name": "Wanjiru Njoroge" },
+      "items": [
+        { "sku": "MS-200", "name": "Wireless mouse", "quantity": 1, "unitPrice": 1800.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1008",
+      "orderDate": "2026-11-31T10:00:00+03:00",
+      "customer": { "id": "C-002", "name": "Brian Kamau", "tier": "Silver" },
+      "items": [
+        { "sku": "HD-400", "name": "USB-C hub", "quantity": 1, "unitPrice": 3200.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1009",
+      "orderDate": "2026-11-25T09:05:00+03:00",
+      "customer": { "id": "C-001", "name": "Amina Otieno", "tier": "Gold" },
+      "promoCode": "FLAT500",
+      "items": [
+        { "sku": "LP-600", "name": "Laptop stand", "quantity": 2, "unitPrice": 2900.00 },
+        { "sku": "HS-700", "name": "Headset", "quantity": 1, "unitPrice": 5500.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1010",
+      "orderDate": "2026-11-25T11:30:00+03:00",
+      "customer": { "id": "C-007", "name": "Grace Achieng" },
+      "promoCode": "BLACKFRIDAY",
+      "items": [
+        { "sku": "MS-200", "name": "Wireless mouse", "quantity": 2, "unitPrice": 1800.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1011",
+      "orderDate": "2026-11-25T14:45:00+03:00",
+      "customer": { "id": "C-006", "name": "Kevin Mutua" },
+      "items": [
+        { "sku": "KB-100", "name": "Mechanical keyboard", "quantity": 0, "unitPrice": 4500.00 },
+        { "sku": "CB-500", "name": "HDMI cable", "quantity": 1, "unitPrice": -650.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1012",
+      "orderDate": "2026-11-25T16:10:00+03:00",
+      "customer": { "id": "C-009" },
+      "items": [
+        { "sku": "NB-800", "quantity": 5, "unitPrice": 250.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1013",
+      "orderDate": "2026-11-26T09:00:00+03:00",
+      "customer": { "id": "C-004", "name": "David Ochieng", "tier": "Gold" },
+      "items": [
+        { "sku": "MN-300", "name": "27-inch monitor", "quantity": 1, "unitPrice": 28000.00 },
+        { "sku": "KB-100", "name": "Mechanical keyboard", "quantity": 1, "unitPrice": 4500.00 },
+        { "sku": "MS-200", "name": "Wireless mouse", "quantity": 1, "unitPrice": 1800.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1014",
+      "orderDate": "2026-11-26T10:20:00+03:00",
+      "customer": { "id": "C-005", "name": "Fatuma Hassan", "tier": "Silver" },
+      "items": [
+        { "sku": "HS-700", "name": "Headset", "quantity": "three", "unitPrice": 5500.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1015",
+      "orderDate": "2026-11-26T12:35:00+03:00",
+      "customer": { "id": "C-002", "name": "Brian Kamau", "tier": "Silver" },
+      "promoCode": "FLAT500",
+      "items": [
+        { "sku": "CB-500", "name": "HDMI cable", "quantity": 3, "unitPrice": 650.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1016",
+      "orderDate": "2026-11-26T15:15:00+03:00",
+      "currency": "USD",
+      "customer": { "id": "C-010", "name": "Sam Wilson" },
+      "items": [
+        { "sku": "HS-700", "name": "Headset", "quantity": 1, "unitPrice": 45.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1017",
+      "orderDate": "2026-11-27T08:45:00+03:00",
+      "customer": { "id": "C-003", "name": "Wanjiru Njoroge", "tier": "Standard" },
+      "items": [
+        { "sku": "HD-400", "name": "USB-C hub", "quantity": 3, "unitPrice": 3200.00 },
+        { "sku": "CB-500", "name": "HDMI cable", "quantity": 3, "unitPrice": 650.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1018",
+      "orderDate": "2026-11-27T11:00:00+03:00",
+      "customer": { "id": "C-001", "name": "Amina Otieno", "tier": "Gold" },
+      "promoCode": "SAVE10",
+      "items": [
+        { "sku": "KB-100", "name": "Mechanical keyboard", "quantity": 10, "unitPrice": 4500.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1013",
+      "orderDate": "2026-11-27T13:25:00+03:00",
+      "customer": { "id": "C-004", "name": "David Ochieng", "tier": "Gold" },
+      "items": [
+        { "sku": "MN-300", "name": "27-inch monitor", "quantity": 1, "unitPrice": 28000.00 }
+      ]
+    },
+    null,
+    {
+      "orderId": "ORD-1019",
+      "orderDate": "2026-11-27T16:40:00+03:00",
+      "items": [
+        { "sku": "MS-200", "name": "Wireless mouse", "quantity": 1, "unitPrice": 1800.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1020",
+      "orderDate": "2026-11-28T09:30:00+03:00",
+      "customer": { "id": "C-007", "name": "Grace Achieng" },
+      "items": [
+        { "sku": "LP-600", "name": "Laptop stand", "quantity": 1, "unitPrice": 2900.00 },
+        { "sku": "NB-800", "name": "Notebook A5", "quantity": 4, "unitPrice": 250.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1021",
+      "orderDate": "2026-11-28T12:10:00+03:00",
+      "customer": { "id": "C-006", "name": "Kevin Mutua" },
+      "items": [
+        { "sku": "HS-700", "name": "Headset", "quantity": 2.5, "unitPrice": 5500.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1022",
+      "orderDate": "2026-11-28T14:55:00+03:00",
+      "customer": { "id": "C-005", "name": "Fatuma Hassan", "tier": "Silver" },
+      "promoCode": "SAVE10",
+      "items": [
+        { "sku": "MN-300", "name": "27-inch monitor", "quantity": 1, "unitPrice": 28000.00 },
+        { "sku": "HD-400", "name": "USB-C hub", "quantity": 1, "unitPrice": 3200.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1023",
+      "orderDate": "2027-01-15T10:00:00+03:00",
+      "customer": { "id": "C-002", "name": "Brian Kamau", "tier": "Silver" },
+      "items": [
+        { "sku": "KB-100", "name": "Mechanical keyboard", "quantity": 1, "unitPrice": 4500.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1024",
+      "orderDate": "2026-11-29T10:05:00+03:00",
+      "customer": { "id": "C-008", "name": "Peter Kiprop", "tier": "Platinum" },
+      "items": []
+    },
+    {
+      "orderId": "ORD-1025",
+      "orderDate": "2026-11-29T11:45:00+03:00",
+      "customer": { "id": "C-003", "name": "Wanjiru Njoroge", "tier": "Standard" },
+      "promoCode": "FREESHIP",
+      "items": [
+        { "sku": "NB-800", "name": "Notebook A5", "quantity": 6, "unitPrice": 250.00 }
+      ]
+    },
+    {
+      "orderId": "ORD-1026",
+      "orderDate": "2026-11-29T23:30:00+03:00",
+      "customer": { "id": "C-004", "name": "David Ochieng", "tier": "Gold" },
+      "items": [
+        { "sku": "HD-400", "name": "USB-C hub", "quantity": 2, "unitPrice": 3200.00 },
+        { "sku": "LP-600", "name": "Laptop stand", "quantity": 2, "unitPrice": 2900.00 }
+      ]
+    }
+  ]
+}

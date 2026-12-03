@@ -16,6 +16,11 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <!-- The committed sample input, used by the end-to-end SampleFileTests. -->
+  <ItemGroup>
+    <None Include="..\..\samples\orders.json" Link="samples\orders.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\src\OrderProcessing.Core\OrderProcessing.Core.csproj" />
   </ItemGroup>
