@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Reading, validation, pricing, reporting. No console I/O lives here. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="OrderProcessing.Core.Tests" />
+  </ItemGroup>
+
+</Project>

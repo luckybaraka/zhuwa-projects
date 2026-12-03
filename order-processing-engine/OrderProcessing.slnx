@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OrderProcessing.Core/OrderProcessing.Core.csproj" />
+    <Project Path="src/OrderProcessing.ConsoleApp/OrderProcessing.ConsoleApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OrderProcessing.Core.Tests/OrderProcessing.Core.Tests.csproj" />
+    <Project Path="tests/OrderProcessing.ConsoleApp.Tests/OrderProcessing.ConsoleApp.Tests.csproj" />
+  </Folder>
+</Solution>
