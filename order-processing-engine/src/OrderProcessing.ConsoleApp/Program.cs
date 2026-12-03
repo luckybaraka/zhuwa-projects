@@ -1,2 +1,4 @@
-// Placeholder entry point; the command-line app is added in a later commit.
-return 0;
+using OrderProcessing.ConsoleApp;
+
+// Composition root: the real console and the real clock.
+return new OrdersApp(Console.Out, Console.Error, TimeProvider.System).Run(args);
