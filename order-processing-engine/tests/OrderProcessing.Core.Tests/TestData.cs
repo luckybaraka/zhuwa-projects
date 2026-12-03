@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 using OrderProcessing.Core.Domain;
+using OrderProcessing.Core.Input;
 
 namespace OrderProcessing.Core.Tests;
 
@@ -28,4 +29,27 @@ internal static class TestData
         string? promo = null,
         params OrderLine[] lines) =>
         new(id, placedAt ?? At(24), customer ?? Customer(), lines.Length == 0 ? [Line()] : lines, promo);
+
+    public static OrderLineDto LineDto(string? sku = "SKU-1", decimal? quantity = 1, decimal? unitPrice = 100m, string? name = "Widget") =>
+        new() { Sku = sku, Name = name, Quantity = quantity, UnitPrice = unitPrice };
+
+    public static OrderDto OrderDto(
+        string? id = "ORD-1",
+        string? date = "2026-11-24T10:00:00+03:00",
+        CustomerDto? customer = null,
+        IReadOnlyList<OrderLineDto?>? items = null,
+        string? currency = null,
+        string? promo = null,
+        bool noCustomer = false) =>
+        new()
+        {
+            OrderId = id,
+            OrderDate = date,
+            Customer = noCustomer ? null : customer ?? new CustomerDto { Id = "C-001", Name = "Amina", Tier = "Gold" },
+            Items = items ?? [LineDto()],
+            Currency = currency,
+            PromoCode = promo,
+        };
+
+    public static OrderRecord Record(OrderDto dto, int position = 1) => new(position, dto);
 }
