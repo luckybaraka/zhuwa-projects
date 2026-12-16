@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- HTTP, currency and weather logic. No console I/O lives here. -->
+
+</Project>
