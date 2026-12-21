@@ -1,58 +1,64 @@
+using System.Globalization;
 using CalculatorAndConverter.Core;
 
 namespace CalculatorAndConverter.App;
 
-public sealed class ConsoleApp
+// The menus. Everything it needs from outside (keyboard, screen, live rate) is passed in, so a
+// test can run a whole session: type lines in, read the screen out, and choose what the rate
+// service does.
+public sealed class ConsoleApp(TextReader input, TextWriter output, IExchangeRateSource rateSource)
 {
-    public void Run()
+    private readonly InputReader _reader = new(input, output);
+
+    public async Task RunAsync(CancellationToken cancellationToken = default)
     {
-        Console.WriteLine("=== Calculator & Unit Converter ===");
+        output.WriteLine("=== Calculator & Unit Converter ===");
 
         try
         {
-            MainLoop();
+            await MainLoopAsync(cancellationToken);
         }
         catch (InputCancelledException)
         {
-            Console.WriteLine();
+            output.WriteLine();
         }
 
-        Console.WriteLine("Goodbye!");
+        output.WriteLine("Goodbye!");
     }
 
-    private static void MainLoop()
+    private async Task MainLoopAsync(CancellationToken cancellationToken)
     {
         while (true)
         {
-            Console.WriteLine();
-            Console.WriteLine("Main menu");
-            Console.WriteLine("1. Calculator");
-            Console.WriteLine("2. Unit converter");
-            Console.WriteLine("3. Currency converter (GHS to USD)");
-            Console.WriteLine("4. Exit");
+            output.WriteLine();
+            output.WriteLine("Main menu");
+            output.WriteLine("1. Calculator");
+            output.WriteLine("2. Unit converter");
+            output.WriteLine("3. Currency converter (GHS to USD)");
+            output.WriteLine("4. Exit");
 
-            switch (InputReader.ReadMenuChoice("Choose an option: ", 1, 4))
+            switch (_reader.ReadMenuChoice("Choose an option: ", 1, 4))
             {
                 case 1: RunCalculator(); break;
                 case 2: RunUnitConverter(); break;
-                case 3: RunCurrencyConverter(); break;
-                case 4: return;
+                case 3: await RunCurrencyConverterAsync(cancellationToken); break;
+                default: return;
             }
         }
     }
 
-    private static void RunCalculator()
+    private void RunCalculator()
     {
-        Console.WriteLine();
-        Console.WriteLine("Calculator");
-        Console.WriteLine("1. Add");
-        Console.WriteLine("2. Subtract");
-        Console.WriteLine("3. Multiply");
-        Console.WriteLine("4. Divide");
-        Console.WriteLine("5. Evaluate an expression (e.g. 2 * 4 - 3 / 5)");
-        Console.WriteLine("6. Back");
+        output.WriteLine();
+        output.WriteLine("Calculator");
+        output.WriteLine("1. Add");
+        output.WriteLine("2. Subtract");
+        output.WriteLine("3. Multiply");
+        output.WriteLine("4. Divide");
+        output.WriteLine("5. Evaluate an expression (e.g. 2 * 4 - 3 / 5)");
+        output.WriteLine("6. Back");
 
-        int choice = InputReader.ReadMenuChoice("Choose an operation: ", 1, 6);
+        int choice = _reader.ReadMenuChoice("Choose an operation: ", 1, 6);
         if (choice == 6)
             return;
 
@@ -62,7 +68,7 @@ public sealed class ConsoleApp
             return;
         }
 
-        IReadOnlyList<double> numbers = InputReader.ReadNumbers("Enter the numbers (at least two):", 2);
+        IReadOnlyList<double> numbers = _reader.ReadNumbers("Enter the numbers (at least two):", 2);
 
         try
         {
@@ -74,126 +80,127 @@ public sealed class ConsoleApp
                 _ => Calculator.Divide(numbers),
             };
 
-            Console.WriteLine($"Result: {result}");
+            Say($"Result: {Show(result)}");
         }
-        catch (DivideByZeroException ex)
+        catch (Exception ex) when (ex is DivideByZeroException or OverflowException)
         {
-            Console.WriteLine(ex.Message);
+            output.WriteLine(ex.Message);
         }
     }
 
-    private static void RunExpression()
+    private void RunExpression()
     {
-        Console.WriteLine();
-        Console.WriteLine("Expression evaluator");
-        Console.WriteLine("Type a maths expression using + - * / and ( ), for example:");
-        Console.WriteLine("  2 * 4 - 3 / 5");
-        Console.WriteLine("Use '.' as the decimal point. Leave it blank to go back.");
+        output.WriteLine();
+        output.WriteLine("Expression evaluator");
+        output.WriteLine("Type a maths expression using + - * / and ( ), for example:");
+        output.WriteLine("  2 * 4 - 3 / 5");
+        output.WriteLine("Use '.' as the decimal point. Leave it blank to go back.");
 
         while (true)
         {
-            string input = InputReader.ReadLine("Expression: ");
-            if (input.Trim().Length == 0)
+            string line = _reader.ReadLine("Expression: ");
+            if (line.Trim().Length == 0)
                 return;
 
             try
             {
-                double result = ExpressionEvaluator.Evaluate(input);
-                Console.WriteLine($"= {result}");
+                Say($"= {Show(ExpressionEvaluator.Evaluate(line))}");
                 return;
             }
-            catch (Exception ex) when (ex is FormatException or DivideByZeroException)
+            catch (Exception ex) when (ex is FormatException or DivideByZeroException or OverflowException)
             {
-                Console.WriteLine(ex.Message);
-                Console.WriteLine("Please try again, or leave it blank to go back.");
+                output.WriteLine(ex.Message);
+                output.WriteLine("Please try again, or leave it blank to go back.");
             }
         }
     }
 
-    private static void RunUnitConverter()
+    private void RunUnitConverter()
     {
-        Console.WriteLine();
-        Console.WriteLine("Unit converter");
-        Console.WriteLine("1. Kilometres to miles");
-        Console.WriteLine("2. Miles to kilometres");
-        Console.WriteLine("3. Celsius to Fahrenheit");
-        Console.WriteLine("4. Fahrenheit to Celsius");
-        Console.WriteLine("5. Back");
+        output.WriteLine();
+        output.WriteLine("Unit converter");
+        output.WriteLine("1. Kilometres to miles");
+        output.WriteLine("2. Miles to kilometres");
+        output.WriteLine("3. Celsius to Fahrenheit");
+        output.WriteLine("4. Fahrenheit to Celsius");
+        output.WriteLine("5. Back");
 
-        int choice = InputReader.ReadMenuChoice("Choose a conversion: ", 1, 5);
-        if (choice == 5)
-            return;
-
-        switch (choice)
+        switch (_reader.ReadMenuChoice("Choose a conversion: ", 1, 5))
         {
             case 1:
-                double km = InputReader.ReadDouble("Enter kilometres: ");
-                Console.WriteLine($"{km} km = {DistanceConverter.KilometresToMiles(km):0.####} miles");
+                double km = _reader.ReadDouble("Enter kilometres: ");
+                Say($"{km} km = {DistanceConverter.KilometresToMiles(km):0.####} miles");
                 break;
 
             case 2:
-                double miles = InputReader.ReadDouble("Enter miles: ");
-                Console.WriteLine($"{miles} miles = {DistanceConverter.MilesToKilometres(miles):0.####} km");
+                double miles = _reader.ReadDouble("Enter miles: ");
+                Say($"{miles} miles = {DistanceConverter.MilesToKilometres(miles):0.####} km");
                 break;
 
             case 3:
-                double celsius = InputReader.ReadDouble("Enter degrees Celsius: ");
-                Console.WriteLine($"{celsius} C = {TemperatureConverter.CelsiusToFahrenheit(celsius):0.####} F");
+                double celsius = _reader.ReadDouble("Enter degrees Celsius: ");
+                Say($"{celsius} C = {TemperatureConverter.CelsiusToFahrenheit(celsius):0.####} F");
                 break;
 
             case 4:
-                double fahrenheit = InputReader.ReadDouble("Enter degrees Fahrenheit: ");
-                Console.WriteLine($"{fahrenheit} F = {TemperatureConverter.FahrenheitToCelsius(fahrenheit):0.####} C");
+                double fahrenheit = _reader.ReadDouble("Enter degrees Fahrenheit: ");
+                Say($"{fahrenheit} F = {TemperatureConverter.FahrenheitToCelsius(fahrenheit):0.####} C");
                 break;
         }
     }
 
-    private static void RunCurrencyConverter()
+    private async Task RunCurrencyConverterAsync(CancellationToken cancellationToken)
     {
-        Console.WriteLine();
-        Console.WriteLine("Currency converter (GHS to USD)");
+        output.WriteLine();
+        output.WriteLine("Currency converter (GHS to USD)");
 
-        decimal amount = InputReader.ReadPositiveDecimal("Enter amount in GHS: ");
-        decimal usdPerGhs = ChooseExchangeRate();
+        decimal amount = _reader.ReadPositiveDecimal("Enter amount in GHS: ");
+        decimal usdPerGhs = await ChooseExchangeRateAsync(cancellationToken);
 
         decimal usd = CurrencyConverter.GhsToUsd(amount, usdPerGhs);
-        Console.WriteLine($"{amount:0.00} GHS = {usd:0.00} USD  (rate: 1 GHS = {usdPerGhs} USD)");
+        Say($"{amount:0.00} GHS = {usd:0.00} USD  (rate: 1 GHS = {usdPerGhs} USD)");
     }
 
-    private static decimal ChooseExchangeRate()
+    private async Task<decimal> ChooseExchangeRateAsync(CancellationToken cancellationToken)
     {
-        Console.WriteLine("Exchange rate source:");
-        Console.WriteLine("1. Fetch the live rate online");
-        Console.WriteLine($"2. Use the built-in rate ({CurrencyConverter.ReferenceUsdPerGhs} USD, as of {CurrencyConverter.ReferenceRateAsOf})");
-        Console.WriteLine("3. Enter my own rate");
+        output.WriteLine("Exchange rate source:");
+        output.WriteLine("1. Fetch the live rate online");
+        Say($"2. Use the built-in rate ({CurrencyConverter.ReferenceUsdPerGhs} USD, as of {CurrencyConverter.ReferenceRateAsOf})");
+        output.WriteLine("3. Enter my own rate");
 
-        return InputReader.ReadMenuChoice("Choose a rate source: ", 1, 3) switch
+        return _reader.ReadMenuChoice("Choose a rate source: ", 1, 3) switch
         {
-            1 => TryFetchLiveRate() ?? UseBuiltInRate(),
+            1 => await TryFetchLiveRateAsync(cancellationToken) ?? UseBuiltInRate(),
             2 => CurrencyConverter.ReferenceUsdPerGhs,
-            _ => InputReader.ReadPositiveDecimal("Enter exchange rate (USD for 1 GHS): "),
+            _ => _reader.ReadPositiveDecimal("Enter exchange rate (USD for 1 GHS): "),
         };
     }
 
-    private static decimal? TryFetchLiveRate()
+    private async Task<decimal?> TryFetchLiveRateAsync(CancellationToken cancellationToken)
     {
-        Console.WriteLine("Fetching the live rate...");
+        output.WriteLine("Fetching the live rate...");
         try
         {
-            decimal rate = new LiveFxRateService().GetUsdPerGhs();
-            Console.WriteLine($"Live rate: 1 GHS = {rate} USD");
+            decimal rate = await rateSource.GetUsdPerGhsAsync(cancellationToken);
+            Say($"Live rate: 1 GHS = {rate} USD");
             return rate;
         }
-        catch (Exception ex)
+        catch (ExchangeRateUnavailableException ex)
         {
-            Console.WriteLine($"Could not fetch the live rate ({ex.Message}).");
+            output.WriteLine($"Could not fetch the live rate ({ex.Message}).");
             return null;
         }
     }
 
-    private static decimal UseBuiltInRate()
+    private decimal UseBuiltInRate()
     {
-        Console.WriteLine($"Using the built-in rate instead ({CurrencyConverter.ReferenceUsdPerGhs} USD).");
+        Say($"Using the built-in rate instead ({CurrencyConverter.ReferenceUsdPerGhs} USD).");
         return CurrencyConverter.ReferenceUsdPerGhs;
     }
+
+    // Results are rounded to 10 decimal places, so 0.1 + 0.2 shows as 0.3, not 0.30000000000000004.
+    private static string Show(double value) => value.ToString("0.##########", CultureInfo.InvariantCulture);
+
+    // Numbers on screen always use '.', matching what the user is asked to type.
+    private void Say(FormattableString text) => output.WriteLine(FormattableString.Invariant(text));
 }

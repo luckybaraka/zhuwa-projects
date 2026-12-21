@@ -16,7 +16,7 @@ public static class ExpressionEvaluator
         var parser = new Parser(expression);
         double result = parser.ParseExpression();
         parser.ExpectEnd();
-        return result;
+        return Calculator.Finite(result);
     }
 
     // Recursive-descent parser:
